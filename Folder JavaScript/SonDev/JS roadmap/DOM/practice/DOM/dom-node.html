@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="header">
+      <ul>
+        <li>
+          <a href="#">Home</a>
+        </li>
+        <li>
+          <a href="#">Home</a>
+        </li>
+        <li>
+          <a href="#">Home</a>
+        </li>
+      </ul>
+    </div>
+    <div class="footer">
+      <p>Copyright</p>
+    </div>
+
+    <script>
+      let ulElement = document.getElementById("header").firstElementChild;
+
+      let li = document.createElement("li");
+      let a = document.createElement("a");
+      a.href = "https://google.com.au";
+      a.innerHTML = "Javascript here!";
+
+      li.appendChild(a);
+      ulElement.appendChild(li);
+      // ulElement.prepend(li);
+
+      let liFirst = ulElement.firstElementChild;
+      ulElement.replaceChild(li, liFirst);
+      ulElement.removeChild(li);
+    </script>
+  </body>
+</html>

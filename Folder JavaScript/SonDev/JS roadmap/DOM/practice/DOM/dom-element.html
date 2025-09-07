@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <!-- HTML DOM Interface
+    Change attribute
+    Modify style
+    Add event
+    Create new HTML element
+  -->
+    <div id="header">
+      <ul>
+        <li>
+          <a href="#">Home</a>
+        </li>
+        <li>
+          <a href="#">About Us</a>
+        </li>
+        <li>
+          <a href="#">Contact Us</a>
+        </li>
+      </ul>
+    </div>
+    <div class="footer">
+      <p>Copyright</p>
+    </div>
+    <script>
+      let divHeader = document.getElementById("header");
+      divHeader.style.color = "red";
+      console.log(divHeader);
+      let aList = divHeader.getElementsByTagName("a");
+      console.log("Number of the a: ", aList);
+
+      for (const index in aList) {
+        aList[index].href = "https://google.com.au";
+      }
+
+      /*
+      // if using for in here, it iterates not only over the elements but also over the properties of the Collection object
+      for (let index = 0; index < aList.length; index++) {
+        aList[index].href = "https://google.com";
+        aList[index].setAttribute("title", "https://pokemon.com");
+        console.log(aList[index].href);
+        aList[index].innerHTML = "<b>Bold Text</b>";
+        // aList[index].innerText = "<b>Bold Text</b>";
+      }
+      */
+
+      /*
+      let divList = document.getElementsByTagName("div");
+      console.log("divList: ", divList);
+      let divFooter = document.getElementsByClassName("footer");
+      console.log("footer: ", divFooter);
+
+      let pList = document.getElementsByTagName("p");
+      console.log("pList: ", pList);
+
+      // returns a NodeList, not a single element, so cannot directly set the innerHTML property on the NodeList [] <- need to iterate over the elements in the NodeList
+      let aListItem = document.querySelectorAll("#header ul li a");
+      console.log("aListItem: ", aListItem);
+      aListItem.forEach((item) => {
+        item.innerHTML = "Change Bold Text";
+      });
+      */
+    </script>
+  </body>
+</html>

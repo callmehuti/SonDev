@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="./calculator2.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div id="show-result">0</div>
+
+      <div class="operation addition" onclick="operate('addition')">+</div>
+      <div class="operation subtraction" onclick="operate('substraction')">
+        -
+      </div>
+      <div class="operation multiplication" onclick="operate('multiplication')">
+        x
+      </div>
+      <div class="operation division" onclick="operate('division')">÷</div>
+
+      <div class="number number-seven" onclick="inputNumber(7)">7</div>
+      <div class="number number-eight" onclick="inputNumber(8)">8</div>
+      <div class="number number-nine" onclick="inputNumber(9)">9</div>
+      <div class="number number-four" onclick="inputNumber(4)">4</div>
+      <div class="number number-five" onclick="inputNumber(5)">5</div>
+      <div class="number number-six" onclick="inputNumber(6)">6</div>
+      <div class="number number-one" onclick="inputNumber(1)">1</div>
+      <div class="number number-two" onclick="inputNumber(2)">2</div>
+      <div class="number number-three" onclick="inputNumber(3)">3</div>
+      <div class="number number-zero" onclick="inputNumber(0)">0</div>
+      <div class="float-number" onclick="inputNumber('.')">.</div>
+
+      <div class="clear-result" onclick="clearResult()">AC</div>
+
+      <div class="equal" onclick="calculate()"><span>=</span></div>
+    </div>
+
+    <script>
+      // Get element
+      const showResultElement = document.getElementById("show-result");
+      const clearResultElement = document.querySelector(".clear-result");
+
+      let previousOperation = null; // 1 + 1 - , so it stores "+"
+      let totalCal = 0; // declaring the total variable that calculated
+      let inputingState = false; // not enter anything yet
+
+      // storing the input
+      let numbers = [];
+
+      // Testing: + 1 - 2 =
+      // [1]
+
+      // Function to handle if user input a operation
+      const operate = (operation) => {
+        console.log("inputing: ", operation);
+        if (!previousOperation && numbers.length === 1) {
+          previousOperation = operation;
+          return;
+        }
+
+        if (previousOperation && numbers.length === 2) {
+          doCalculation(previousOperation, operation);
+        }
+        // operation is the current operation x + y -
+        // + is prevOperation, - is operation
+      };
+
+      // Function to handle if user input a number
+      const inputNumber = (number) => {
+        if (!numbers.length || (previousOperation && numbers.length === 1)) {
+          if (number === ".") {
+            number = `0${number}`;
+          }
+          numbers.push(number);
+          showResultElement.innerHTML = number;
+          return;
+        }
+
+        const lastNum = numbers.pop(); // 11
+        numbers.push(`${lastNum}${number}`); // 112
+        showResultElement.innerHTML = `${lastNum}${number}`; // 11
+
+        inputingState = true;
+        clearResult();
+      };
+
+      // Function to handle if user clear the result
+      const clearResult = () => {
+        // if entering the numbers
+        if (inputingState === true) {
+          clearResultElement.innerHTML = "C";
+          inputingState = false;
+          return;
+        }
+        clearResultElement.innerHTML = "AC";
+        showResultElement.innerHTML = "0";
+      };
+
+      // Function to handle if user click "=" to see the outcome
+      const calculate = () => {
+        if (numbers.length < 2 || !previousOperation) return;
+        doCalculation(previousOperation, null);
+      };
+
+      // Function to handle the calculation when given numbers and operations
+      // x + y - => show the outcome of (x+y) when the user inputs any operation, in this case is -
+      const doCalculation = (prevOperationArgument, operationArgument) => {
+        const [number1, number2] = numbers;
+        switch (prevOperationArgument) {
+          case "addition":
+            totalCal = Number(number1) + Number(number2);
+            break;
+          case "substraction":
+            totalCal = Number(number1) - Number(number2);
+            break;
+          case "multiplication":
+            totalCal = Number(number1) * Number(number2);
+            break;
+          case "division":
+            totalCal = Number(number1) / Number(number2);
+            break;
+        }
+
+        showResultElement.innerHTML = totalCal;
+
+        numbers = [totalCal];
+        previousOperation = operationArgument;
+      };
+    </script>
+  </body>
+</html>

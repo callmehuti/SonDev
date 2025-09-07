@@ -1,0 +1,157 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-size: 62.5%;
+  font-family: "Montserrat", sans-serif;
+}
+
+.sidebar {
+  position: fixed;
+  width: 8rem;
+  height: 100%;
+  background-color: #eee;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+}
+
+.menu-icon {
+  margin-top: 2rem;
+  color: #777;
+  font-size: 1.5rem;
+}
+
+.menu-icon span {
+  transition: 0.3s all;
+}
+
+.active-menu span:first-child {
+  display: none;
+  /* visibility: hidden;
+  opacity: 0; */
+}
+
+.menu-icon span:last-child {
+  display: none;
+  /* visibility: hidden;
+  opacity: 0; */
+}
+
+.active-menu span:last-child {
+  display: block;
+  /* visibility: visible;
+  opacity: 1; */
+}
+
+.social-icon-list {
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  row-gap: 3rem;
+}
+
+.social-link {
+  font-size: 1.5rem;
+  color: #777;
+}
+
+.social-link:hover,
+.menu-icon:hover,
+.year:hover {
+  color: #ff5c00;
+}
+
+.year {
+  margin-bottom: 2rem;
+  font-size: 1.5rem;
+  color: #777;
+}
+
+/* navigation */
+.navigation {
+  position: fixed;
+  left: -32rem;
+  width: 30rem;
+  height: 100%;
+  background-color: black;
+  color: #ff5c00;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  transition: left 0.8s ease;
+}
+
+.active-navigation {
+  left: 8rem;
+}
+
+.navigation-heading {
+  margin-top: 1rem;
+  margin-bottom: 2rem;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 3.5rem;
+  font-weight: 300;
+  letter-spacing: 0.2rem;
+  color: #ff5c00;
+  text-align: center;
+}
+
+.navigation-search {
+  position: relative;
+}
+
+.navigation-search-input {
+  width: 20rem;
+  padding: 1rem 2rem;
+  background-color: white;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 1.6rem;
+  color: black;
+  letter-spacing: 0.1rem;
+  outline: none;
+  border: 0.1rem solid #555;
+  border-radius: 10rem;
+  transition: background-color 0.3s;
+}
+
+.navigation-search-btn {
+  border: none;
+  background-color: transparent;
+  color: #ff5c00;
+  font-size: 1.7rem;
+  position: absolute;
+  top: 0.9rem;
+  right: 2.5rem;
+  cursor: pointer;
+}
+
+.navigation-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  row-gap: 1.5rem;
+}
+
+.navigation-link {
+  font-size: 1.5rem;
+  color: #ff5c00;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.copyright {
+  margin-bottom: 2rem;
+  font-size: 1.2rem;
+}
+
+/* end of navigation */

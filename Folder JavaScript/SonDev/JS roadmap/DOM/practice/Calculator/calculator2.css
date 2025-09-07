@@ -1,0 +1,76 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-size: 62.5%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #7f1b1d;
+  color: white;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-areas:
+    "result result result result"
+    "addition subtraction multiplication division"
+    "nSeven nEight nNine equal"
+    "nFour nFive nSix equal"
+    "nOne nTwo nThree equal"
+    "nZero floatNum clear equal";
+
+  font-size: 2rem;
+  width: 25rem;
+  height: 30rem;
+  border: 0.4rem solid #ecd9c3;
+  border-radius: 0.5rem;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  row-gap: 0.15rem;
+  column-gap: 0.15rem;
+}
+
+.operation:hover,
+.number:hover,
+.float-number:hover,
+.clear-result:hover, .equal:hover {
+  opacity: 0.8;
+}
+
+#show-result {
+  grid-area: result;
+  background-color: #653120;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding-right: 1rem;
+}
+
+.operation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #76483c;
+}
+
+.number,
+.float-number,
+.clear-result {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #8e6b60;
+}
+
+.equal {
+  grid-area: equal;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #ff9f0c;
+}

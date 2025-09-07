@@ -1,0 +1,79 @@
+.banner {
+  background-image: url(../../assets//img//footer.jpg);
+  object-fit: cover;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: linear-gradient(to top, #0f0f0f, rgba(0, 0, 0, 0.5));
+  }
+}
+
+.bannerHeading {
+  position: relative;
+  color: #fff;
+  font-size: 3rem;
+  font-weight: 400;
+  padding: 10rem 0 0 0;
+  z-index: 999;
+}
+
+.pageContent {
+  padding: 2rem 9rem;
+
+  .searchHolder {
+    padding-top: 5rem;
+    width: auto;
+    display: inline-block;
+    position: relative;
+
+    .searchInput {
+      border: 0;
+      outline: none;
+      padding: 1rem 1.5rem;
+      border-radius: 15px;
+      font-size: 1.7rem;
+      background-color: #000;
+      color: #fff;
+    }
+
+    .closeButton {
+      color: #fff;
+      position: absolute;
+      right: 20px;
+      top: 61px;
+    }
+  }
+
+  .movieList {
+    grid-template-columns: repeat(5, 1fr);
+    display: grid;
+    gap: 40px;
+    padding-top: 40px;
+  }
+
+  .buttonHolder {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    .btn {
+      border-radius: 20px;
+      background-color: transparent;
+      color: white;
+      font-size: 1.7rem;
+      padding: 1rem 1.5rem;
+      margin-top: 5rem;
+      outline: none;
+      border: 1px solid white;
+      cursor: pointer;
+    }
+  }
+}

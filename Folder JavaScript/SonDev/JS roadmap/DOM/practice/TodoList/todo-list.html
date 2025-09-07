@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      #input-wrapper {
+        margin-bottom: 20px;
+      }
+
+      .item-wrapper {
+        font-size: 20px;
+        display: flex;
+        column-gap: 20px;
+        margin-bottom: 15px;
+        width: 45%;
+      }
+
+      .done-status {
+        opacity: 0.4;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>TODO List</h1>
+    <div id="input-wrapper">
+      <input type="text" id="input-task" />
+      <button type="button" onclick="addTask(this)">Add Task</button>
+    </div>
+    <div id="list-item"></div>
+
+    <script>
+      const inputText = document.getElementById("input-task");
+      const listItem = document.getElementById("list-item");
+      const addTaskBtn = document.querySelector("#input-wrapper button");
+
+      // Btn status [UPDATE = true, ADD TASK = false]
+      let btnStatus = false;
+
+      // edit's btn parent when clicked
+      let parentClicked = undefined;
+
+      const addTask = (event) => {
+        // Get the value when typing a task.
+        const valueFromInput = inputText.value;
+
+        // Update value
+        // if Edit btn is pressed -> status: UPDATE
+        if (btnStatus === true) {
+          const itemDesc = parentClicked.firstElementChild;
+          itemDesc.innerHTML = valueFromInput;
+          addTaskBtn.innerHTML = "Add Task";
+          inputText.value = "";
+          btnStatus = false;
+          return; // final return
+        }
+        // Add new value -> not pressed -> status: ADD TASK
+        const addItem = `<div class="item-wrapper">
+          <span class="item-desc">${valueFromInput}</span>
+          <button onclick="completeTask(this)">Done</button>
+          <button onclick="deleteTask(this)">Delete</button>
+          <button onclick="editTask(this, '${valueFromInput}')">Edit</button>
+        </div>`;
+
+        listItem.innerHTML += addItem;
+        inputText.value = "";
+      };
+
+      const completeTask = (btn) => {
+        const parent = btn.parentElement;
+        parent.classList.add("done-status");
+      };
+
+      const deleteTask = (btn) => {
+        const parent = btn.parentElement;
+        listItem.removeChild(parent);
+      };
+
+      const editTask = (btn, valueFromDesc) => {
+        inputText.value = valueFromDesc;
+        // Edit is clicked -> true [UPDATE]
+        btnStatus = true;
+        addTaskBtn.innerHTML = "Update value";
+        parentClicked = btn.parentElement;
+      };
+    </script>
+  </body>
+</html>

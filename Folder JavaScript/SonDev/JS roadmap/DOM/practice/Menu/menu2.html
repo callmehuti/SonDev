@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grand Hotel</title>
+    <link
+      rel="stylesheet"
+      href="https://use.fontawesome.com/releases/v5.2.0/css/all.css"
+      integrity="sha384-hWVjflwFxL6sNzntih27bfxkr27PmbbK/iSvJ+a4+0owXq79v+lsFkW54bOGbiDQ"
+      crossorigin="anonymous"
+    />
+    <link
+      href="https://fonts.googleapis.com/css?family=Montserrat:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css?family=Josefin+Sans:100,100i,300,300i,400,400i,600,600i,700,700i"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <!-- navbar -->
+    <div id="navbar">
+      <!-- sidebar -->
+      <div class="sidebar">
+        <div class="menu-icon">
+          <span>
+            <i class="fas fa-bars"></i>
+          </span>
+          <span>
+            <i class="fas fa-times"></i>
+          </span>
+        </div>
+
+        <div class="social-icon-list">
+          <li>
+            <a href="#" class="social-link"
+              ><i class="fab fa-facebook-f"></i
+            ></a>
+          </li>
+          <li>
+            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+          </li>
+          <li>
+            <a href="#" class="social-link"
+              ><i class="fab fa-google-plus-g"></i
+            ></a>
+          </li>
+          <li>
+            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+          </li>
+        </div>
+
+        <div class="year"><p>2024</p></div>
+
+        <!-- X here! -->
+      </div>
+      <!-- end of sidebar -->
+
+      <!-- navigation -->
+      <nav class="navigation">
+        <div class="navigation-header">
+          <h1 class="navigation-heading">Grand Hotel</h1>
+          <form class="navigation-search">
+            <input
+              type="text"
+              class="navigation-search-input"
+              placeholder="Search..."
+            />
+            <button class="navigation-search-btn">
+              <i class="fas fa-search"></i>
+            </button>
+          </form>
+        </div>
+
+        <div class="navigation-list">
+          <div class="navigation-item">
+            <a href="#" class="navigation-link">Home</a>
+          </div>
+          <div class="navigation-item">
+            <a href="#" class="navigation-link">About Us</a>
+          </div>
+          <div class="navigation-item">
+            <a href="#" class="navigation-link">Rooms</a>
+          </div>
+          <div class="navigation-item">
+            <a href="#" class="navigation-link">Events</a>
+          </div>
+          <div class="navigation-item">
+            <a href="#" class="navigation-link">Customers</a>
+          </div>
+          <div class="navigation-item">
+            <a href="#" class="navigation-link">Contact</a>
+          </div>
+        </div>
+
+        <div class="copyright">
+          <p>&copy; 2024. Grand Hotel. All Rights Reserved</p>
+        </div>
+      </nav>
+
+      <!-- end of navigation -->
+    </div>
+    <!-- end of navbar -->
+
+    <script>
+      const menuIconEle = document.querySelector(".menu-icon");
+      const navigationEle = document.querySelector(".navigation");
+
+      const showNavigation = () => {
+        // navigationEle.classList.toggle("active-navigation");
+        // menuIconEle.classList.toggle("active-menu");
+        /*
+        if (!navigationEle.classList.contains("active-navigation")) {
+          navigationEle.classList.add("active-navigation");
+          menuIconEle.classList.add("active-menu");
+          return;
+        }
+        navigationEle.classList.remove("active-navigation");
+        menuIconEle.classList.remove("active-menu");
+        */
+
+        if (navigationEle.classList.contains("active-navigation")) {
+          navigationEle.classList.remove("active-navigation");
+          menuIconEle.classList.remove("active-menu");
+          return;
+        }
+        navigationEle.classList.add("active-navigation");
+        menuIconEle.classList.add("active-menu");
+      };
+
+      menuIconEle.addEventListener("click", showNavigation);
+    </script>
+  </body>
+</html>

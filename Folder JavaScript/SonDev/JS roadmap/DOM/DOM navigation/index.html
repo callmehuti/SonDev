@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    .color {
+      color: red;
+    }
+    .hide p, .hide span{
+      display: none;
+    }
+
+  </style>
+</head>
+<body>
+  <div id="grandFather">
+    <div id="parent">
+      <p>First paragraph</p>
+      <p>Second paragraph</p>
+      <p>Third paragraph</p>
+      <span>Third paragraph</span>
+    </div>
+
+    <button type="submit" onclick="changeColor(this)">Change color</button>
+    <button type="submit" onclick="hideElement(this)">Hide Element</button>
+  </div>
+</body>
+<script>
+  const parent = document.getElementById('parent');
+
+  const changeColor = (btn) => {
+    // parent.classList.toggle('color');
+    if (!parent.classList.contains('color')) {
+      btn.innerHTML = 'Remove color';
+      parent.classList.add('color');
+      return;
+    }
+    parent.classList.remove('color');
+    btn.innerHTML = 'Change color';
+  }
+
+  const hideElement = (btn) => {
+    parent.classList.toggle('hide');
+
+    if (!parent.classList.contains('hide')) {
+      btn.innerHTML = 'Hide element';
+      // parent.classList.add('hide');
+      return;
+    }
+    // parent.classList.remove('hide');
+    btn.innerHTML = 'Show element';
+  }
+
+  // console.log("Parent Element:", parent.parentElement);
+  // console.log("Children:", parent.children);
+  // console.log("Children 3:", parent.children[2].previousElementSibling);
+  // console.log("Children 2:", parent.children[2].previousElementSibling);
+  // console.log("Children 4:", parent.children[2].nextElementSibling);
+  // console.log("First Element Child:", parent.firstElementChild);
+  // console.log("Last Element Child:", parent.lastElementChild);
+
+  // const target = document.getElementById('target');
+  // console.log("trước đó:", target.previousElementSibling);
+  // console.log("kế tiếp:", target.nextElementSibling);
+</script>
+</html>

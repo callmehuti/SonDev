@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      #menu {
+        position: fixed;
+        top: 50px;
+        left: -100%;
+        background: #eee;
+        transition: 0.3s ease;
+      }
+
+      .activeMenu {
+        left: 0 !important;
+      }
+    </style>
+  </head>
+  <body>
+    <button onclick="showMenu(this)">Burger</button>
+    <div id="menu">
+      <ul>
+        <li>Home</li>
+        <li>About Us</li>
+        <li>Contact Us</li>
+        <li>Booking</li>
+      </ul>
+    </div>
+
+    <script>
+      const getMenu = document.getElementById("menu");
+      const showMenu = (btn) => {
+        getMenu.classList.toggle("activeMenu");
+        if (getMenu.classList.contains("activeMenu")) {
+          btn.innerHTML = "<span>Burger</span>";
+          return;
+        }
+        btn.innerHTML = "<span>X</span>";
+      };
+    </script>
+  </body>
+</html>

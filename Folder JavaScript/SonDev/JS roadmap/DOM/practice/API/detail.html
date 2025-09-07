@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+    <style>
+      .pokemon {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .pokemon-detail {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .versions-detail {
+        display: flex;
+        flex-wrap: wrap;
+        column-gap: 30px;
+        cursor: pointer;
+      }
+
+      .abilities {
+        display: flex;
+        column-gap: 30px;
+      }
+
+      .type-detail {
+        display: flex;
+        column-gap: 30px;
+      }
+
+      .weaknesses-detail {
+        display: flex;
+        flex-wrap: wrap;
+        column-gap: 30px;
+      }
+
+      .stat-container {
+        display: flex;
+      }
+
+      .stat li {
+        list-style-type: none;
+        height: 20px;
+        width: 50px;
+        border: 1px solid black;
+      }
+
+      .color-stat {
+        background: blue;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="pokemon">
+        <h2>Bulbasaur #0001</h2>
+        <div class="pokemon-detail">
+          <div class="pokemon-left">
+            <div class="pokemon-left-thumb">
+              <img src="#" alt="pokemon-img" class="pokemon-img" />
+            </div>
+            <div class="pokemon-left-stats">
+              <p>Stats</p>
+              <div class="stat-container">
+                <ul class="stat hp-stat">
+                  HP
+                </ul>
+                <ul class="stat attack-stat">
+                  Attack
+                </ul>
+                <ul class="stat def-stat">
+                  Defense
+                </ul>
+                <ul class="stat specialattack-stat">
+                  Special Attack
+                </ul>
+                <ul class="stat specialdef-stat">
+                  Special Defense
+                </ul>
+                <ul class="stat speed-stat">
+                  Speed
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="pokemon-right">
+            <p class="version-display"></p>
+            <div class="versions">
+              <p class="versions-desc">Versions:</p>
+              <div class="versions-detail"></div>
+            </div>
+            <div class="pokemon-info">
+              <p class="height">Height: 2'04"</p>
+              <p class="weight">Weight" 15.2lbs</p>
+              <p class="category">Category:</p>
+              <div class="abilities"><p>Abilities:</p></div>
+            </div>
+            <div class="pokemon-type">
+              <p>Type</p>
+              <div class="type-detail"></div>
+            </div>
+            <div class="pokemon-weaknesses">
+              <p>Weaknesses</p>
+              <div class="weaknesses-detail"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="./http.js"></script>
+    <script src="./detail.js"></script>
+  </body>
+</html>

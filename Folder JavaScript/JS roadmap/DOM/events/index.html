@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <style>
+    .container {
+      height: 60px;
+    }
+    #box {
+      width: 200px;
+      height: 200px;
+      background: black;
+    }
+  </style>
+  <body>
+    <div id="container">
+      <div id="box" style="color: #fff">Click me</div>
+      <div style="height: 2000px"></div>
+      <div id="resizeItem" style="width: 100%"></div>
+    </div>
+  </body>
+  <script>
+    // click, dblclick, mouseover, mouseout, mousedown, mouseup, mousemove
+    // docmument keydown, keyup, keypress, scroll, resize
+    // form change, focus, blur
+    // example drag element
+    const box = document.getElementById("box");
+    const container = document.getElementById("container");
+
+    const onClick = (event) => {
+      console.log(event.target, "box");
+      console.log("clicked");
+      box.innerHTML = "clicked";
+    };
+
+    const onDoubleClick = (event) => {
+      console.log("dblclicked");
+      box.innerHTML = "dbClicked";
+    };
+
+    const onMouseOver = (event) => {
+      console.log("moveOver");
+      box.innerHTML = "MouseOver";
+      box.removeEventListener("click", onClick);
+    };
+
+    const onMouseOut = (event) => {
+      console.log("onMouseOut");
+      box.innerHTML = "MouseOut";
+    };
+
+    const onMouseDown = (event) => {
+      console.log("onMouseDown");
+      box.innerHTML = "onMouseDown";
+    };
+
+    const onMouseUp = (event) => {
+      console.log("onMouseUp");
+      box.innerHTML = "onMouseUp";
+    };
+
+    const onMouseMove = (event) => {
+      console.log("onMouseMove");
+      box.innerHTML = "onMouseMove";
+    };
+
+    box.addEventListener("click", onClick);
+    box.addEventListener("dblclick", onDoubleClick);
+    box.addEventListener("mouseover", onMouseOver);
+    box.addEventListener("mouseout", onMouseOut);
+    box.addEventListener("mousedown", onMouseDown);
+    box.addEventListener("mouseup", onMouseUp);
+    box.addEventListener("mousemove", onMouseMove);
+
+    const onkeyDown = (event) => {
+      console.log("onkeyDown");
+      const keyCode = event.keyCode;
+      const code = event.code;
+      console.log("keyCode: ", keyCode);
+      console.log("code: ", code);
+    };
+
+    const onScroll = (event) => {
+      console.log("onScroll");
+    };
+
+    const onResize = (event) => {
+      console.log("onResize");
+    };
+
+    document.addEventListener("keydown", onkeyDown);
+    document.addEventListener("scroll", onScroll);
+
+    window.addEventListener("resize", onResize);
+  </script>
+</html>

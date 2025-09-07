@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      #input-wrapper {
+        margin-bottom: 20px;
+      }
+
+      .item-wrapper {
+        font-size: 20px;
+        display: flex;
+        column-gap: 20px;
+        margin-bottom: 15px;
+        width: 45%;
+      }
+
+      .done-status {
+        opacity: 0.4;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>TODO List</h1>
+    <div id="input-wrapper">
+      <input type="text" id="input-task" />
+      <button type="button" onclick="addTask(this)">Add Task</button>
+    </div>
+    <div id="list-item"></div>
+
+    <script>
+      const inputTaskEle = document.getElementById("input-task");
+      const listItemEle = document.getElementById("list-item");
+      const addBtnEle = document.querySelector("#input-wrapper button");
+
+      let activeEdit = false;
+      let parentClicked = undefined;
+
+      const doneTask = (self) => {
+        const parent = self.parentElement;
+        parent.classList.add("done-status");
+      };
+
+      const deleteTask = (self) => {
+        const parent = self.parentElement;
+        listItemEle.removeChild(parent);
+      };
+
+      const editTask = (self, inputedValue) => {
+        inputTaskEle.value = inputedValue;
+        activeEdit = true;
+        addBtnEle.innerText = "Update Task";
+        parentClicked = self.parentElement;
+        console.log("this btn is clicked: ", parentClicked);
+      };
+
+      const addTask = (self) => {
+        const inputValue = inputTaskEle.value;
+
+        if (activeEdit) {
+          const itemDesc = parentClicked.firstElementChild;
+          console.log(itemDesc);
+          itemDesc.innerHTML = inputValue;
+          addBtnEle.innerHTML = "Add Task";
+          inputTaskEle.value = "";
+          activeEdit = false;
+          return;
+        }
+
+        const addItem = `
+        <div class="item-wrapper">
+          <span class="item-desc">${inputValue}</span>
+          <button onclick="doneTask(this)">Done</button>
+          <button onclick="deleteTask(this)">Delete</button>
+          <button onclick="editTask(this, '${inputValue}')">Edit</button>
+        </div>
+        `;
+
+        listItemEle.innerHTML += addItem;
+        inputTaskEle.value = "";
+      };
+    </script>
+  </body>
+</html>

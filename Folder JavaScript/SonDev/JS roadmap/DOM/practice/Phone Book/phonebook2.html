@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style></style>
+  </head>
+  <body>
+    <div>
+      <input
+        type="text"
+        placeholder="searching"
+        autocomplete="off"
+        id="search"
+      />
+    </div>
+    <form id="add-form">
+      <input
+        type="text"
+        placeholder="add name"
+        value=""
+        name="name"
+        autocomplete="off"
+      />
+      <input
+        type="text"
+        placeholder="add phone"
+        value=""
+        name="phone"
+        autocomplete="off"
+      />
+      <input
+        type="text"
+        placeholder="add email"
+        value=""
+        name="email"
+        autocomplete="off"
+      />
+      <button id="add-new-contact">Add</button>
+    </form>
+    <div id="show-result">
+      <table id="table-result">
+        <tr>
+          <th onclick="sortContact(this, 'name')">Name</th>
+          <th onclick="sortContact(this, 'phone')">Phone</th>
+          <th onclick="sortContact(this, 'email')">E-mail</th>
+          <th>Action</th>
+        </tr>
+      </table>
+    </div>
+
+    <!-- CRUD, search, arrange, modify -->
+    <script>
+      const addButtonEle = document.getElementById("add-new-contact");
+      const showResultEle = document.getElementById("show-result");
+      const tableResultEle = document.getElementById("table-result");
+      const forms = document.forms["add-form"];
+      const filterInputEle = document.getElementById("search");
+
+      let contactArr = [
+        { name: "son", phone: "1", email: "a" },
+        { name: "son1", phone: "2", email: "c" },
+        { name: "hung", phone: "5", email: "d" },
+        { name: "tin", phone: "8", email: "b" },
+        { name: "son2", phone: "4", email: "f" },
+        { name: "son3", phone: "9", email: "e" },
+      ];
+
+      const sortAscen = {
+        name: false,
+        phone: false,
+        email: false,
+      };
+      // {type: Ascen}
+      //
+      let editStatus = false;
+      let editIndex = null;
+
+      // filterInputEle = event.target
+      const filterInput = (event) => {
+        const filterKey = event.target.value;
+        if (!filterKey) {
+          renderResult(contactArr);
+          return;
+        }
+        const filterArr = contactArr.filter(
+          (obj) =>
+            obj.name.includes(filterKey) ||
+            obj.phone.includes(filterKey) ||
+            obj.email.includes(filterKey)
+        );
+        renderResult(filterArr);
+      };
+
+      const addContact = (event) => {
+        event.preventDefault(); // stop reloading the page
+        const name = forms["name"].value;
+        const phone = forms["phone"].value;
+        const email = forms["email"].value;
+
+        // add new
+        if (!editStatus) {
+          contactArr.push({ name, phone, email });
+          console.log(contactArr);
+          renderResult(contactArr);
+          return;
+        }
+
+        // edit
+        const contactObjEdit = contactArr[editIndex];
+        console.log(`contactObjEdit at index ${editIndex}`, contactObjEdit);
+        contactObjEdit.name = name;
+        contactObjEdit.phone = phone;
+        contactObjEdit.email = email;
+        renderResult(contactArr);
+        editStatus = false;
+      };
+
+      const deleteValue = (nameValue, phoneValue, emailValue) => {
+        contactArr = contactArr.filter(
+          (obj) =>
+            obj.name !== nameValue ||
+            obj.phone !== phoneValue ||
+            obj.email !== emailValue
+        );
+        renderResult(contactArr);
+      };
+
+      const editValue = (nameValue, phoneValue, emailValue) => {
+        editStatus = true;
+        forms["name"].value = nameValue;
+        forms["phone"].value = phoneValue;
+        forms["email"].value = emailValue;
+
+        editIndex = contactArr.findIndex(
+          (obj) =>
+            obj.name === nameValue &&
+            obj.phone === phoneValue &&
+            obj.email === emailValue
+        );
+        console.log(editIndex);
+
+        addButtonEle.innerText = "Edit";
+      };
+
+      // Sorting value by name, phone, email
+      // value = 'name'
+      // name = argument
+
+      const compareType = (obj1Type, obj2Type, sortAscen) => {
+        console.log(obj1Type, obj2Type);
+        if (sortAscen === "ascending") {
+          return obj1Type.localeCompare(obj2Type);
+        }
+        return obj2Type.localeCompare(obj1Type);
+      };
+
+      /*
+      const sortContact = (event, type) => {
+        if (sortAscen[type] === undefined || sortAscen[type] === "descending") {
+          contactArr.sort((obj1, obj2) => obj1[type].localCompare(obj2[type]));
+          sortAscen[type] = "ascending";
+          renderResult(contactArr);
+          return;
+        }
+
+        contactArr.sort((obj1, obj2) => obj2[type].localCompare(obj1[type]));
+        sortAscen[type] = "descending";
+        renderResult(contactArr);
+      };
+      */
+
+      const sortContact = (event, type) => {
+        contactArr.sort((obj1, obj2) =>
+          compareType(
+            obj1[type],
+            obj2[type],
+            sortAscen[type] ? "ascending" : "descending"
+          )
+        );
+
+        sortAscen[type] = !sortAscen[type];
+        renderResult(contactArr);
+      };
+
+      const renderResult = (contactA) => {
+        tableResultEle.innerHTML = `<tr>
+          <th onclick="sortContact(this, 'name')">Name</th>
+          <th onclick="sortContact(this, 'phone')">Phone</th>
+          <th onclick="sortContact(this, 'email')">E-mail</th>
+          <th>Action</th>
+        </tr>`;
+
+        for (const value of contactA) {
+          tableResultEle.innerHTML += `<tr>
+            <td>${value.name}</td>
+            <td>${value.phone}</td>
+            <td>${value.email}</td>
+            <td><button id="delete-contact" onclick="deleteValue('${value.name}', '${value.phone}', '${value.email}')">Delete</button>
+              <button id="edit-contact" onclick="editValue('${value.name}', '${value.phone}', '${value.email}')">Edit</button></td>
+
+          </tr>`;
+        }
+      };
+
+      renderResult(contactArr);
+      forms.addEventListener("submit", addContact);
+      filterInputEle.addEventListener("change", filterInput);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        margin: 10px;
+        padding: 10px;
+        box-sizing: border-box;
+      }
+
+      #list-item {
+        background: #eee;
+      }
+
+      .item-wrapper {
+        background: black;
+        color: white;
+        display: flex;
+        justify-content: space-evenly;
+        width: 50%;
+      }
+
+      .done-task {
+        opacity: 0.4;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>TODO List</h1>
+    <div id="button-wrapper">
+      <input type="text" placeholder="Note your task down." id="text-input" />
+      <button type="button">Add Task</button>
+    </div>
+    <div id="list-item">
+      <!-- item-wrapper -->
+    </div>
+
+    <script>
+      let inputValue = document.getElementById("text-input");
+      let addButton = document.querySelector("#button-wrapper button");
+      let listItem = document.getElementById("list-item");
+
+      let realTimeValue = "";
+
+      const updateValue = (event) => {
+        realTimeValue = event.target.value;
+      };
+
+      const doneTask = (event) => {
+        const btn = event.target; // get the element
+        const parent = btn.parentElement;
+        parent.classList.add("done-task");
+      };
+
+      const deleteTask = (event) => {
+        const btn = event.target; // get the element
+        const parent = btn.parentElement;
+        console.log(parent);
+        listItem.removeChild(parent);
+      };
+
+      const addTask = (event) => {
+        // retrieve value from the input
+        let itemDesc = realTimeValue;
+
+        //
+        const itemWrapper = `<div class="item-wrapper">
+          <p class="item-desc">${itemDesc}</p>
+          <button>Done</button>
+          <button>Delete</button>
+        </div>`;
+
+        listItem.innerHTML += itemWrapper;
+
+        let buttons = document.querySelectorAll(".item-wrapper button");
+        // [0, 1, 2, 3]
+        // [done, delete, done, delete]
+        //
+        for (const index in buttons) {
+          if (index % 2 === 0) {
+            buttons[index].addEventListener("click", doneTask);
+            continue;
+          }
+          if (buttons[index]) {
+            buttons[index].addEventListener("click", deleteTask);
+          }
+          console.log(buttons[index]);
+        }
+      };
+
+      inputValue.addEventListener("change", updateValue);
+      addButton.addEventListener("click", addTask);
+    </script>
+  </body>
+</html>

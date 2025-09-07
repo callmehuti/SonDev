@@ -1,0 +1,31 @@
+@import "../../assets/scss/function.module.scss";
+
+.headerContainer {
+  padding: 2rem 9rem;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+
+  .headerWrapper {
+    @include flex(space-between, center);
+  }
+}
+
+.logo {
+  font-weight: 600;
+  font-size: 3rem;
+  color: #fff;
+}
+
+.menuBar {
+  display: flex;
+  gap: 20px;
+
+  .customLink {
+    padding: 8px 4px;
+    font-size: 2rem;
+    color: #fff;
+  }
+}

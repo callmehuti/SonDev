@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<style>
+  .container {
+    height: 60px;
+  }
+  #box {
+    width: 50px;
+    height: 50px;
+    position: absolute;
+    left: 0;
+    background: black;
+  }
+</style>
+<body>
+  <!-- <div class='container'>
+    <div id='box'></div>
+  </div>
+  <button id='btn'>Click to start</button> -->
+  <div>
+    <img id="image" src="./img.png" alt="image" style="width: 200px; position: fixed; left: 0; top: 0;" draggable="false" />
+  </div>
+</body>
+<script>
+  // const btn = document.getElementById('btn');
+
+  // const box = document.getElementById('box');
+
+  // const position = 1;
+
+  // let interval = null;
+
+  // let clicked = false;
+
+  // const onClick = (event) => {
+  //   if (!clicked) {
+  //     btn.innerHTML = 'Click to stop';
+  //     clicked = true;
+  //     interval = setInterval(() => {
+  //       const moveLeft = position + box.offsetLeft;
+  //       box.style.left = `${moveLeft}px`;
+  //     }, 5);
+  //     return;
+  //   }
+  //   clearInterval(interval);
+  //   clicked = false;
+  //   btn.innerHTML = 'Click to start';
+  // }
+
+  // btn.addEventListener('click', onClick);
+
+  //-----------------
+
+  const image = document.getElementById('image');
+  let isDragging = false;
+  let offsetLeftImage = null;
+  let offsetTopImage = null;
+  let mouseDownX = null;
+  let mouseDownY = null;
+  
+  const [url, id] = document.URL.split('?tab=');
+
+  const connect = () => {
+    return new BroadcastChannel('connect');
+  }
+
+  const cn = connect();
+
+  cn.onmessage = (event) => { 
+    if (id === '2') {
+      const { width, top } = event.data;
+      image.style.left = `${-200 + width - 10}px`;
+      image.style.top = `${top}px`;
+    }
+  }
+
+  if (id === '2') {
+    image.style.left = '-200px';
+  }
+
+  const onMouseUp = () => {
+    isDragging = false
+    document.removeEventListener('mousemove', onMoveMove);
+    document.removeEventListener('mouseup', onMouseUp);
+    image.style.cursor = 'grab';
+  }
+
+  const onMouseDown = (e) => {
+    mouseDownX = e.clientX;
+    mouseDownY = e.clientY;
+    offsetLeftImage = image.offsetLeft;
+    offsetTopImage = image.offsetTop;
+    image.style.cursor = 'grabbing';
+    isDragging = true;
+
+    document.addEventListener('mousemove', onMoveMove);
+    document.addEventListener('mouseup', onMouseUp);
+  }
+
+  const onMoveMove = (event) => {
+    const imageMoveX = event.clientX - mouseDownX;
+    const imageMoveY = event.clientY - mouseDownY;
+    image.style.left = `${imageMoveX + offsetLeftImage}px`;
+    image.style.top = `${imageMoveY + offsetTopImage}px`;
+    const left = image.offsetLeft + image.clientWidth;
+    const screenX = window.innerWidth;
+    if (left >= screenX) {
+      cn.postMessage({
+        width: left - screenX,
+        top: image.offsetTop
+      })
+    }
+  }
+
+  image.addEventListener('mousedown', onMouseDown);
+
+
+
+</script>
+</html>

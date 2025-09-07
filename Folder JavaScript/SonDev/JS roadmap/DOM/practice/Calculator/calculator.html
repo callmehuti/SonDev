@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .operations {
+        display: flex;
+        column-gap: 20px;
+      }
+
+      .left-operations span {
+      }
+
+      .input-buttons {
+        display: flex;
+        margin-top: 20px;
+        column-gap: 20px;
+      }
+
+      .numbers div span {
+      }
+    </style>
+  </head>
+  <body>
+    <p id="result"></p>
+    <div class="operations">
+      <!-- + - x /-->
+      <div class="left-operations">
+        <span onclick="operate('addition')">+</span>
+        <span onclick="operate('subtraction')">-</span>
+        <span onclick="operate('multiplication')">x</span>
+      </div>
+      <div class="right-operations">
+        <span onclick="operate('division')">÷</span>
+      </div>
+    </div>
+    <div class="input-buttons">
+      <div class="numbers">
+        <div class="row-1">
+          <span onclick="inputNum(7)">7</span>
+          <span onclick="inputNum(8)">8</span>
+          <span onclick="inputNum(9)">9</span>
+        </div>
+        <div class="row-2">
+          <span onclick="inputNum(4)">4</span>
+          <span onclick="inputNum(5)">5</span>
+          <span onclick="inputNum(6)">6</span>
+        </div>
+        <div class="row-3">
+          <span onclick="inputNum(1)">1</span>
+          <span onclick="inputNum(2)">2</span>
+          <span onclick="inputNum(3)">3</span>
+        </div>
+        <div class="row-4">
+          <span onclick="inputNum(0)">0</span>
+          <span onclick="inputNum('.')">.</span>
+          <span onclick="deleteInput()">C</span>
+        </div>
+      </div>
+
+      <div class="equal">
+        <span onclick="calculate()">=</span>
+      </div>
+    </div>
+
+    <script>
+      const result = document.getElementById("result");
+
+      let prevOperation = null; // +
+      let numbers = [];
+
+      // operations
+      // prevOp = null
+      // operation: +
+      // numbers = [] = length array = 0
+
+      // numbers = [112, 3]
+      // 112 + 3 + 
+      const operate = (operation) => {
+        if (prevOperation === null && numbers.length > 0) {
+          prevOperation = operation; // prev = +
+          return;
+        }
+
+        if (numbers.length < 2 && prevOperation) {
+          // + = -
+          prevOperation = operation;
+          return;
+        }
+
+        // + +
+        commonFunc(prevOperation, operation);
+      };
+
+      const inputNum = (number) => {
+        // 115 + - 2 =
+        if (numbers.length === 0) {
+          if (number === ".") {
+            numbers.push("0.");
+            result.innerHTML = "0.";
+            return;
+          }
+          result.innerHTML = number;
+          numbers.push(number);
+          return;
+          // numbers = [115]
+        }
+
+        // 
+        if (prevOperation === null || numbers.length === 2) {
+          const prevNum = numbers.pop(); // 
+          numbers.push(`${prevNum}${number}`); // [115]
+          result.innerHTML = `${prevNum}${number}`;
+          return;
+        }
+
+        result.innerHTML = number;
+        numbers.push(number); // [115, 2]
+        // 
+      };
+
+      // 
+      const calculate = () => {
+        if (numbers.length < 2) {
+          return;
+        }
+
+        // - , null
+        commonFunc(prevOperation, null);
+      };
+
+      // * +
+      const commonFunc = (prevOperationArgument, operationArgument) => {
+        if (!prevOperationArgument) {
+          return;
+        }
+        let total = 0; // 0
+        // [112, 3]
+        const [number1, number2] = numbers;
+        switch (
+          prevOperationArgument // +
+        ) {
+          case "addition":
+            total = Number(number1) + Number(number2); // 115
+            break;
+
+          case "subtraction":
+            total = Number(number1) - Number(number2); // 115 - 2 = 3
+            break;
+
+          case "multiplication":
+            total = Number(number1) * Number(number2); 
+            break;
+
+          case "division":
+            total = Number(number1) / Number(number2);
+            break;
+        }
+        // [24]
+        numbers = [total]; // [112]
+        result.innerHTML = total;
+        // 112
+        prevOperation = operationArgument; // + 
+      };
+
+      const deleteInput = () => {
+        total = 0;
+        result.innerHTML = total;
+      };
+    </script>
+
+    <!-- 1 +  -->
+  </body>
+</html>

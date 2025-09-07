@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="myDiv">Hw1</div>
+    <ul id="myList">
+      <li>Item 1</li>
+      <li>Item 2</li>
+      <li>Item 3</li>
+    </ul>
+
+    <div id="btnElement" style="display: none">Show and hide button</div>
+    <button class="showBtn">Show Element</button>
+    <button class="hideBtn">Hide Element</button>
+  </body>
+  <script>
+    /*
+    Tạo một trang HTML với một thẻ <div> có id là "myDiv".
+    Sử dụng JavaScript để thay đổi nội dung của thẻ <div> thành "Hello, DOM!" khi trang web được tải.
+    */
+    const replacemyDivContent = document.getElementById("myDiv");
+    replacemyDivContent.innerHTML = "Hello, DOM!";
+
+    /*
+    Tạo một danh sách (<ul>) với một số phần tử (<li>) ban đầu.
+    Sử dụng JavaScript để thêm một phần tử mới vào danh sách và xóa một phần tử đã có.
+    */
+
+    const myList = document.getElementById("myList");
+    console.log(myList);
+
+    // createChild
+    const newItem = document.createElement("li");
+    newItem.innerHTML = "Item 4";
+
+    // add child by appendChild
+    myList.appendChild(newItem);
+
+    // removeChild
+    const removeItem = document.querySelectorAll("#myList li");
+    myList.removeChild(removeItem[0]);
+
+    /*
+    Tạo một phần tử HTML (ví dụ: <div>) và hai nút, một để hiển thị và một để ẩn phần tử.
+    Sử dụng JavaScript để thay đổi trạng thái hiển thị của phần tử khi nhấp vào các nút.
+    */
+
+    const showBtn = (event) => {
+      const btnElement = document.getElementById("btnElement");
+      btnElement.setAttribute("style", "display: block");
+    };
+
+    const hideBtn = (event) => {
+      const btnElement = document.getElementById("btnElement");
+      btnElement.setAttribute("style", "display: none");
+    };
+
+    const showButton = document.querySelector(".showBtn");
+    const hideButton = document.querySelector(".hideBtn");
+    showButton.addEventListener("click", showBtn);
+    hideButton.addEventListener("click", hideBtn);
+  </script>
+</html>

@@ -1,0 +1,25 @@
+.movieListContainer {
+  padding: 10rem 5rem;
+  .movieListHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 2rem 0;
+    color: #fff;
+
+    .movieListName {
+      font-size: 2.5rem;
+      font-weight: 600;
+    }
+
+    .movieListButton {
+      padding: 1rem 3rem;
+      border-radius: 20px;
+      font-size: 1.7rem;
+      background: transparent;
+      box-shadow: none;
+      color: #fff;
+      border: 2px #fff solid;
+    }
+  }
+}

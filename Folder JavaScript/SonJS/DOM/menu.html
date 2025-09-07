@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      #menu {
+        background: #eee;
+        position: absolute;
+        width: 100px;
+        top: 70px;
+        left: -100%;
+        transition: 0.3 ease;
+      }
+
+      .active-menu {
+        left: 0 !important;
+      }
+    </style>
+  </head>
+  <body>
+    <button onclick="showButton(this)">Show Menu</button>
+    <div id="menu">
+      <ul id="menu-list">
+        <li>Home</li>
+        <li>Contact Us</li>
+        <li>About Us</li>
+      </ul>
+    </div>
+    <script>
+      const getMenu = document.getElementById("menu");
+      const showButton = (element) => {
+        if (!getMenu.classList.contains("active-menu")) {
+          getMenu.classList.add("active-menu");
+          return;
+        }
+        getMenu.classList.remove("active-menu");
+      };
+    </script>
+  </body>
+</html>

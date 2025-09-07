@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .todo-list-item {
+        margin-top: 10px;
+      }
+
+      .checked-item {
+        opacity: 0.4;
+      }
+    </style>
+  </head>
+  <body>
+    <div>
+      <h2 id="todo-list">TODO List</h2>
+      <div id="button-wraper">
+        <input
+          type="text"
+          id="todo-input"
+          onchange="(event) => changeValue(event)"
+        />
+        <button onclick="addTodo(this)">Add Task</button>
+      </div>
+      <div id="todo-list-item"></div>
+    </div>
+  </body>
+
+  <script>
+    const inputTodo = document.getElementById("todo-input");
+
+    const todoListItem = document.getElementById("todo-list-item");
+
+    // input value from user
+    let inputValue = "";
+
+    // if edit
+    let flag = false;
+
+    // edited value
+    let editDOM = null;
+
+    const changeValue = (event) => {
+      inputValue = event.target.value;
+    };
+
+    const addTodo = (btn) => {
+      if (flag === true) {
+        // editing
+        // editDOM
+        console.log(editDOM.childs);
+        return;
+      } // add new
+
+      const todoItem = `<div class="item-wrapper">
+        <span class="todo-desc">${inputValue}</span>
+        <button onclick="checkedItem(this)">Done</button>
+        <button onclick="removedItem(this)">Delete</button>
+        <button onclick="editItem(this, '${inputValue}')">Edit</button>
+      </div>`;
+
+      todoListItem.innerHTML += todoItem;
+      inputTodo.value = "";
+    };
+
+    const checkedItem = (btn) => {
+      const parent = btn.parentElement;
+      parent.classList.add("checked-item");
+    };
+
+    const removedItem = (btn) => {
+      const parent = btn.parentElement;
+      todoListItem.removeChild(parent);
+    };
+
+    // argument : doi xo
+    // para : tham so
+    const editItem = (btn, editValue) => {
+      inputTodo.value = editValue;
+      flag = true;
+      editDOM = btn.parentElement;
+    };
+
+    inputTodo.addEventListener("change", changeValue);
+  </script>
+</html>

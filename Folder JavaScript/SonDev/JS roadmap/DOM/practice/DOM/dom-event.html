@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <a
+      href="#"
+      onmouseover="changeColor(this)"
+      onmouseout="this.style.color='green'"
+      onclick="console.log(this);this.style.display='none'"
+      >Click me</a
+    >
+
+    <input type="text" id="name" value="" onkeyup="upperCase(this)" />
+
+    <button id="submitBtn">Login</button>
+    <script>
+      const changeColor = (self) => {
+        self.style.color = "red";
+      };
+
+      const upperCase = (self) => {
+        let value = self.value;
+        self.value = value.toUpperCase();
+      };
+
+      // case 2
+
+      // let submitBtn = document.getElementById("submitBtn");
+      // submitBtn.onclick = function () {
+      //   alert("successful login");
+      // };
+
+      // case 3
+      submitBtn.addEventListener("click", function () {
+        alert("successful login");
+      });
+    </script>
+  </body>
+</html>

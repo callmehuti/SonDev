@@ -1,0 +1,53 @@
+.movieItem {
+  .imageContainer {
+    position: relative;
+    border-radius: 5px;
+    .overlay {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      background-color: rgba(
+        $color: (
+          #000000
+        ),
+        $alpha: 0.7
+      );
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      transition: 0.4s ease all;
+      .button {
+        background-color: red;
+        color: #fff;
+        padding: 1.5rem 4rem;
+        border-radius: 20px;
+        font-size: 30px;
+      }
+    }
+  }
+  img {
+    object-fit: cover;
+    width: 100%;
+    height: 500px;
+    border-radius: 5px;
+  }
+  .movieName {
+    margin-top: 10px;
+    font-size: 2rem;
+    cursor: pointer;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  &:hover {
+    .overlay {
+      opacity: 1;
+    }
+    .movieName {
+      color: red;
+    }
+  }
+}

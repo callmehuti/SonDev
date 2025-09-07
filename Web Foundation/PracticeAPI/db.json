@@ -1,0 +1,20 @@
+{
+  "posts": [
+    {
+      "id": "1",
+      "title": "new title 2 updated"
+    },
+    {
+      "id": "2",
+      "title": "test 2"
+    },
+    {
+      "id": 5,
+      "title": "new title"
+    },
+    {
+      "id": 6,
+      "title": "new title 2"
+    }
+  ]
+}
